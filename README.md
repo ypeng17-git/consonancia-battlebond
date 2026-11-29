@@ -26,6 +26,12 @@
 
 相关文件：`scripts_src/0159`、`0166`、`0172`、`0173`、`0202`、`0205`、`0214`、`0229`，说明见 `避雷针加修改说明.md`，测试见 `tests/ashpika_test.rb`。
 
+### 3. 努力值单项上限 255
+
+- 单项努力值上限由 **252 → 255**，总和仍是 **510**（也就是可以两项都拉满）
+- 改动位置：`scripts_src/0273_Pokemon.rb` 的 `EV_STAT_LIMIT`、`Plugins/EVRedirector/EVRedirector.rb` 的 `MAX_EV_PER_STAT`，以及编译后的 `Data/PluginScripts.rxdata`
+- 游戏内的「EV 修改」界面可以直接把单项推到 255
+
 ## 目录结构
 
 ```
