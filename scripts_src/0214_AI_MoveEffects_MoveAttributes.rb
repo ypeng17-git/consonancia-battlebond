@@ -1489,7 +1489,7 @@ Battle::AI::Handlers::MoveEffectAgainstTargetScore.add("TargetMovesBecomeElectri
     # Get Electric's effectiveness against the user
     electric_eff = user.effectiveness_of_type_against_battler(:ELECTRIC, target)
     electric_eff *= 1.5 if target.has_type?(:ELECTRIC)   # STAB
-    electric_eff = 0 if user.has_active_ability?([:LIGHTNINGROD, :MOTORDRIVE, :VOLTABSORB])
+    electric_eff = 0 if user.has_active_ability?([:LIGHTNINGROD, :MOTORDRIVE, :VOLTABSORB, :ASHPIKA])
     # For each of target's moves, get its effectiveness against the user and
     # decide whether it is better or worse than Electric's effectiveness
     old_type_better = 0
@@ -1527,7 +1527,7 @@ Battle::AI::Handlers::MoveEffectAgainstTargetScore.add("TargetMovesBecomeElectri
 Battle::AI::Handlers::MoveEffectScore.add("NormalMovesBecomeElectric",
   proc { |score, move, user, ai, battle|
     base_electric_eff = Effectiveness::NORMAL_EFFECTIVE_MULTIPLIER
-    base_electric_eff = 0 if user.has_active_ability?([:LIGHTNINGROD, :MOTORDRIVE, :VOLTABSORB])
+    base_electric_eff = 0 if user.has_active_ability?([:LIGHTNINGROD, :MOTORDRIVE, :VOLTABSORB, :ASHPIKA])
     # Check all affected foe battlers for Normal moves, get their effectiveness
     # against the user and decide whether it is better or worse than Electric's
     # effectiveness

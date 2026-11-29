@@ -148,6 +148,8 @@ class Battle::Battler
     end
     # Lightning Rod
     targets = pbChangeTargetByAbility(:LIGHTNINGROD, :ELECTRIC, move, user, targets, priority, nearOnly)
+    # 【和音修改】避雷针+ 同样吸引电属性招式
+    targets = pbChangeTargetByAbility(:ASHPIKA, :ELECTRIC, move, user, targets, priority, nearOnly)
     # Storm Drain
     targets = pbChangeTargetByAbility(:STORMDRAIN, :WATER, move, user, targets, priority, nearOnly)
     

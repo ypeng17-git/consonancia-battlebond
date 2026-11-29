@@ -57,7 +57,7 @@ class Battle::AI
       return move_data.has_flag?("Bomb")
     when :FLASHFIRE
       return move_type == :FIRE
-    when :LIGHTNINGROD, :MOTORDRIVE, :VOLTABSORB
+    when :LIGHTNINGROD, :MOTORDRIVE, :VOLTABSORB, :ASHPIKA
       return move_type == :ELECTRIC
     when :SAPSIPPER
       return move_type == :GRASS

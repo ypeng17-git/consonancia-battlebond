@@ -45,6 +45,10 @@ class Battle::Move
       if target.effects[PBEffects::MiracleEye] && defType == :DARK
         ret = Effectiveness::NORMAL_EFFECTIVE_MULTIPLIER
       end
+      # 【和音修改】避雷针+：自身招式无视属性免疫（0 倍按 1 倍计算）
+      if user.hasActiveAbility?(:ASHPIKA)
+        ret = Effectiveness::NORMAL_EFFECTIVE_MULTIPLIER
+      end
     elsif Effectiveness.super_effective_type?(moveType, defType)
       # Delta Stream's weather
       if target.effectiveWeather == :StrongWinds && defType == :FLYING

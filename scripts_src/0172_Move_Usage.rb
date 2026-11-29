@@ -92,6 +92,8 @@ class Battle::Move
   #=============================================================================
   def pbImmunityByAbility(user, target, show_message)
     return false if @battle.moldBreaker
+    # 【和音修改】避雷针+：自身伤害招式无视对手特性免疫
+    return false if user.hasActiveAbility?(:ASHPIKA) && self.damagingMove?
     ret = false
     if target.abilityActive?
       ret = Battle::AbilityEffects.triggerMoveImmunity(target.ability, user, target,

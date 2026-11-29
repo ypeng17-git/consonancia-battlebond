@@ -117,7 +117,7 @@ class Battle::AI
       next if near_only && !b.near?(@user.battler)
       case calc_type
       when :ELECTRIC
-        new_target = b.index if b.hasActiveAbility?(:LIGHTNINGROD)
+        new_target = b.index if b.hasActiveAbility?([:LIGHTNINGROD, :ASHPIKA])
       when :WATER
         new_target = b.index if b.hasActiveAbility?(:STORMDRAIN)
       end

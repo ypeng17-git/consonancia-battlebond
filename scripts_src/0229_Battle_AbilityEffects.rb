@@ -4017,3 +4017,25 @@ Battle::AbilityEffects::OnInflictingStatus.add(:POISONPUPPETEER,
     user.battle.pbHideAbilitySplash(user)
   }
 )
+
+#===============================================================================
+# 【和音修改】避雷针+（ASHPIKA）
+#===============================================================================
+# 1) 电属性招式会被吸引过来，不受伤害并提高特攻 1 级（同避雷针）
+# 2) 自身使出的伤害招式不会因为属性免疫或对手特性免疫而变成 0 伤害
+# 3) 自带电气球效果：攻击与特攻 ×2（真正携带电气球时不叠加）
+#-------------------------------------------------------------------------------
+Battle::AbilityEffects::MoveImmunity.add(:ASHPIKA,
+  proc { |ability, user, target, move, type, battle, show_message|
+    next target.pbMoveImmunityStatRaisingAbility(user, move, type,
+       :ELECTRIC, :SPECIAL_ATTACK, 1, show_message)
+  }
+)
+
+Battle::AbilityEffects::DamageCalcFromUser.add(:ASHPIKA,
+  proc { |ability, user, target, move, mults, power, type|
+    if user.isSpecies?(:PIKACHU) && !user.hasActiveItem?(:LIGHTBALL)
+      mults[:attack_multiplier] *= 2
+    end
+  }
+)
