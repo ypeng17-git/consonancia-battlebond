@@ -81,6 +81,8 @@ end
 check("0173 属性免疫穿透", contains?("0173_Move_UsageCalculations.rb", "user.hasActiveAbility?(:ASHPIKA)"))
 check("0172 特性免疫穿透", contains?("0172_Move_Usage.rb", "user.hasActiveAbility?(:ASHPIKA) && self.damagingMove?"))
 check("0166 电招吸引", contains?("0166_Battler_UseMoveTargeting.rb", "pbChangeTargetByAbility(:ASHPIKA, :ELECTRIC"))
+battler_src = File.read(File.join(__dir__, "..", "scripts_src", "0159_Battle_Battler.rb"))
+check("0159 不可被交换/无效化（unstoppable）", battler_src.scan(/:ASHPIKA/).size >= 2)
 
 puts "7) 属性免疫穿透：电打地面从 0 倍变 1 倍"
 module PBEffects

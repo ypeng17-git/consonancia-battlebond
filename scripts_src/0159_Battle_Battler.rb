@@ -401,7 +401,8 @@ class Battle::Battler
       :ASONECHILLINGNEIGH,
       :ASONEGRIMNEIGH,
       :COMATOSE,
-      :RKSSYSTEM
+      :RKSSYSTEM,
+      :ASHPIKA                                          # 【和音修改】避雷针+ 无法被交换/无效化
     ]
     return ability_blacklist.include?(abil.id)
   end
@@ -447,7 +448,8 @@ class Battle::Battler
       :EMBODYASPECT_3,
       :TERASHIFT,
       :TERAFORMZERO,
-      :POISONPUPPETEER
+      :POISONPUPPETEER,
+      :ASHPIKA                                          # 【和音修改】避雷针+ 无法被复制/获得
     ]
     return ability_blacklist.include?(abil.id)
   end
