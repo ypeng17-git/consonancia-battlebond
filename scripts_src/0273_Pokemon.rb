@@ -88,9 +88,9 @@ class Pokemon
   # Max total IVs
   IV_STAT_LIMIT = 31
   # Max total EVs
-  EV_LIMIT      = 510
+  EV_LIMIT      = 1512  # 【和音修改】总努力值上限 510 -> 1512（6 项 × 252）
   # Max EVs that a single stat can have
-  EV_STAT_LIMIT = 255   # 【和音修改】单项努力值上限 252 -> 255（总和仍是 510）
+  EV_STAT_LIMIT = 252   # 【和音修改】单项上限 252（与 255 等效，都是 +63）
   # Maximum length a Pokémon's nickname can be
   MAX_NAME_SIZE = 11 # Por defecto 10
   # Maximum number of moves a Pokémon can know at once
