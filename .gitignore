@@ -7,3 +7,10 @@ mkxp-z.app/
 # 系统/临时
 .DS_Store
 *.log
+
+# 本地打包产物 / 环境脚本（不进仓库）
+宝可梦和音_和音修改_v1.1.zip
+打包说明.txt
+运行Windows程序.command
+Wine设置.command
+Wine文件管理器.command
