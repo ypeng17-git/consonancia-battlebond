@@ -1,0 +1,9 @@
+# 游戏本体与大文件（不要进 git）
+Pokemon_Consonancia_1.2_CHS_v3.1.0.zip
+Pokemon_Consonancia_1.2_orig/
+mkxp-z.app/
+.runtime/
+
+# 系统/临时
+.DS_Store
+*.log

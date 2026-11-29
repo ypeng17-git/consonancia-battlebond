@@ -1,0 +1,90 @@
+--- Data/Scripts.rxdata:229_Battle_AbilityEffects.rb (原版)
++++ Data/Scripts.rxdata:229_Battle_AbilityEffects.rb (和音修改)
+@@ -2341,37 +2341,70 @@
+ # OnEndOfUsingMove handlers
+ #===============================================================================
+ 
+ #===============================================================================
+ # Battle Bond
+ #===============================================================================
+-# Gen 9+ version that boosts stats instead of becoming Ash-Greninja.
++# 【和音修改】牵绊变身（Battle Bond）
++# 原版：只有打倒对手后才会变身小智版甲贺忍蛙，并提升攻击、特攻、速度各 1 级。
++# 修改：1) 一出场（开战或被换上场）立刻变身小智版甲贺忍蛙，并提升攻击、特攻、
++#          速度各 1 级。每场战斗只会因“出场”触发一次（避免反复换人刷能力）。
++#       2) 之后每打倒一次对手，攻击、特攻、速度再各提升 1 级（可继续叠加）。
++# 说明：变身与提升的台词沿用原版字符串，可直接套用现有汉化文本。
+ #-------------------------------------------------------------------------------
+-Battle::AbilityEffects::OnEndOfUsingMove.add(:BATTLEBOND,
+-  proc { |ability, user, targets, move, battle|
+-    # next if Settings::MECHANICS_GENERATION < 9
+-    next if user.fainted? || battle.pbAllFainted?(user.idxOpposingSide)
+-    next if !user.isSpecies?(:GRENINJA) || user.effects[PBEffects::Transform]
+-    next if battle.battleBond[user.index & 1][user.pokemonIndex]
+-    numFainted = 0
+-    targets.each { |b| numFainted += 1 if b.damageState.fainted }
+-    next if numFainted == 0
+-    battle.pbShowAbilitySplash(user)
+-    battle.battleBond[user.index & 1][user.pokemonIndex] = true
+-    battle.pbDisplay(_INTL("¡{1} siente la fuerza de vuestro afecto!", user.pbThis))
+-    user.pbChangeForm(2, _INTL("¡{1} se convirtió en Greninja Ash!", user.pbThis))
+-    battle.pbDisplay(_INTL("¡{1} se cargó completamente por el lazo con su Entrenador!", user.pbThis))
+-    battle.pbHideAbilitySplash(user)
++module Battle::AbilityEffects
++  # 提升攻击、特攻、速度各 1 级（与羁绊变身原有的提升一致）
++  def self.pbBattleBondStatBoost(user, battle)
+     showAnim = true
+     [:ATTACK, :SPECIAL_ATTACK, :SPEED].each do |stat|
+       next if !user.pbCanRaiseStatStage?(stat, user)
+       if user.pbRaiseStatStage(stat, 1, user, showAnim)
+         showAnim = false
+       end
+     end
+-    battle.pbDisplay(_INTL("¡Las características de {1} no pueden subir más!", user.pbThis)) if showAnim
++    if showAnim
++      battle.pbDisplay(_INTL("¡Las características de {1} no pueden subir más!", user.pbThis))
++    end
++  end
++
++  # 变身：把 user 变成小智版甲贺忍蛙（form 2）
++  def self.pbBattleBondTransform(user, battle)
++    return if user.form == 2
++    battle.pbShowAbilitySplash(user)
++    battle.pbDisplay(_INTL("¡{1} siente la fuerza de vuestro afecto!", user.pbThis))
++    user.pbChangeForm(2, _INTL("¡{1} se convirtió en Greninja Ash!", user.pbThis))
++    battle.pbHideAbilitySplash(user)
++  end
++end
++
++# 出场即变身 + 提升能力
++Battle::AbilityEffects::OnSwitchIn.add(:BATTLEBOND,
++  proc { |ability, battler, battle, switch_in|
++    next if !switch_in
++    next if battler.fainted? || battler.effects[PBEffects::Transform]
++    next if !battler.isSpecies?(:GRENINJA)
++    side = battler.index & 1
++    next if battle.battleBond[side][battler.pokemonIndex]
++    battle.battleBond[side][battler.pokemonIndex] = true
++    Battle::AbilityEffects.pbBattleBondTransform(battler, battle)
++    Battle::AbilityEffects.pbBattleBondStatBoost(battler, battle)
++  }
++)
++
++# 打倒对手时再提升一次能力（不再依赖是否已经变身）
++Battle::AbilityEffects::OnEndOfUsingMove.add(:BATTLEBOND,
++  proc { |ability, user, targets, move, battle|
++    next if user.fainted? || battle.pbAllFainted?(user.idxOpposingSide)
++    next if !user.isSpecies?(:GRENINJA) || user.effects[PBEffects::Transform]
++    numFainted = 0
++    targets.each { |b| numFainted += 1 if b.damageState.fainted }
++    next if numFainted == 0
++    battle.battleBond[user.index & 1][user.pokemonIndex] = true
++    Battle::AbilityEffects.pbBattleBondTransform(user, battle)
++    battle.pbDisplay(_INTL("¡{1} se cargó completamente por el lazo con su Entrenador!", user.pbThis))
++    Battle::AbilityEffects.pbBattleBondStatBoost(user, battle)
+   }
+ )
+ 
+ Battle::AbilityEffects::OnEndOfUsingMove.add(:BEASTBOOST,
+   proc { |ability, user, targets, move, battle|
+     next if battle.pbAllFainted?(user.idxOpposingSide)
